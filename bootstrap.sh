@@ -14,6 +14,21 @@ if ! xcode-select -p >/dev/null 2>&1; then
   exit 0
 fi
 
+SUDOERS_FILE="/etc/sudoers.d/$USER-nopasswd"
+if sudo -n test -f "$SUDOERS_FILE" 2>/dev/null; then
+  echo "==> Passwordless sudo already configured"
+else
+  echo "==> Configuring passwordless sudo for $USER (will prompt once)"
+  TMP_SUDOERS="$(mktemp)"
+  printf '%s ALL=(ALL) NOPASSWD: ALL\n' "$USER" > "$TMP_SUDOERS"
+  if sudo visudo -cf "$TMP_SUDOERS" >/dev/null; then
+    sudo install -m 0440 -o root -g wheel "$TMP_SUDOERS" "$SUDOERS_FILE"
+  else
+    echo "Generated sudoers file failed validation; skipping"
+  fi
+  rm -f "$TMP_SUDOERS"
+fi
+
 if ! command -v brew >/dev/null 2>&1; then
   echo "==> Installing Homebrew"
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"

@@ -16,3 +16,5 @@ cask "signal"
 cask "slack"
 # Music streaming service
 cask "spotify"
+# Mesh VPN that makes it easy to connect your devices
+cask "tailscale-app"
