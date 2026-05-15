@@ -6,8 +6,12 @@ cask "1password"
 cask "claude-code"
 # Web browser
 cask "google-chrome"
+# Clipboard manager
+cask "jumpcut"
 # Self-hosted daemon for AI coding agents
 cask "paseo"
+# Instant messaging application focusing on security
+cask "signal"
 # Team communication and collaboration software
 cask "slack"
 # Music streaming service
