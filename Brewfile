@@ -8,6 +8,8 @@ cask "claude-code"
 cask "google-chrome"
 # Clipboard manager
 cask "jumpcut"
+# Issue tracking tool
+cask "linear"
 # Self-hosted daemon for AI coding agents
 cask "paseo"
 # Instant messaging application focusing on security
