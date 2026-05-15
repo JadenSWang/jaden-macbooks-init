@@ -20,3 +20,5 @@ cask "slack"
 cask "spotify"
 # Mesh VPN that makes it easy to connect your devices
 cask "tailscale-app"
+# Native desktop client for WhatsApp
+cask "whatsapp"
