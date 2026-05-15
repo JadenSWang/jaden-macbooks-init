@@ -38,4 +38,19 @@ fi
 echo "==> Running brew bundle install"
 brew bundle install --global
 
+ZSHRC="$HOME/.zshrc"
+SHELL_HELPERS="$REPO_DIR/shell/brew-helpers.sh"
+MARKER="# jaden-macbooks-init: shell helpers"
+
+if [[ -f "$ZSHRC" ]] && grep -qF "$MARKER" "$ZSHRC"; then
+  echo "==> Shell helpers already sourced from ~/.zshrc"
+else
+  echo "==> Adding shell helpers to ~/.zshrc"
+  {
+    echo ""
+    echo "$MARKER"
+    echo "[ -f \"$SHELL_HELPERS\" ] && source \"$SHELL_HELPERS\""
+  } >> "$ZSHRC"
+fi
+
 echo "==> Done."

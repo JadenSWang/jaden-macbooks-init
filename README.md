@@ -16,6 +16,7 @@ cd ~/Code/jaden-macbooks-init
 2. Install Homebrew (if missing)
 3. Symlink `Brewfile` to `~/.Brewfile` so `brew bundle --global` works from anywhere
 4. Run `brew bundle install --global` to install everything in the Brewfile
+5. Source `shell/brew-helpers.sh` from `~/.zshrc` (idempotent) for the `binstall` / `bcask` helpers
 
 ## Day-to-day usage
 
@@ -30,13 +31,26 @@ brew bundle cleanup --global --force   # uninstall them
 
 ## Adding a new package
 
-Install it normally with `brew install <foo>` or `brew install --cask <foo>`, then capture it:
+After `bootstrap.sh` has run, two helper functions are available in your shell:
 
 ```sh
+binstall <formula>   # brew install + brew bundle dump
+bcask <cask>         # brew install --cask + brew bundle dump
+```
+
+So adding Slack is just:
+
+```sh
+bcask slack
+git -C ~/Code/jaden-macbooks-init commit -am "add slack" && git -C ~/Code/jaden-macbooks-init push
+```
+
+Or, without the helpers:
+
+```sh
+brew install --cask slack
 brew bundle dump --global --force --describe
-git -C ~/Code/jaden-macbooks-init add Brewfile
-git -C ~/Code/jaden-macbooks-init commit -m "add <foo>"
-git -C ~/Code/jaden-macbooks-init push
+git -C ~/Code/jaden-macbooks-init commit -am "add slack" && git -C ~/Code/jaden-macbooks-init push
 ```
 
 `--describe` adds the package description as a comment above each entry.
@@ -46,8 +60,10 @@ git -C ~/Code/jaden-macbooks-init push
 
 ```
 .
-├── Brewfile       # source of truth for installed packages
-├── bootstrap.sh   # one-shot installer for a fresh Mac
-├── macos/         # (placeholder) system preference scripts via `defaults write`
+├── Brewfile             # source of truth for installed packages
+├── bootstrap.sh         # one-shot installer for a fresh Mac
+├── shell/
+│   └── brew-helpers.sh  # binstall / bcask: install + auto-dump Brewfile
+├── macos/               # (placeholder) system preference scripts via `defaults write`
 └── README.md
 ```
