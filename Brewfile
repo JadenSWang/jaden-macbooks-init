@@ -22,3 +22,5 @@ cask "spotify"
 cask "tailscale-app"
 # Native desktop client for WhatsApp
 cask "whatsapp"
+# Excalidrawz
+cask "excalidrawz"
