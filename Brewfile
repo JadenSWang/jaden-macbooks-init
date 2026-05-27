@@ -24,3 +24,5 @@ cask "tailscale-app"
 cask "whatsapp"
 # Excalidrawz
 cask "excalidrawz"
+# Parsec
+cask "parsec"
