@@ -26,3 +26,7 @@ cask "whatsapp"
 cask "excalidrawz"
 # Parsec
 cask "parsec"
+# Caffeine
+cask "caffeine"
+# Scroll Reverser
+cask "scroll-reverser"
