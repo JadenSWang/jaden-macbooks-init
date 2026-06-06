@@ -30,3 +30,5 @@ cask "parsec"
 cask "caffeine"
 # Scroll Reverser
 cask "scroll-reverser"
+# 
+cask "telegram"
