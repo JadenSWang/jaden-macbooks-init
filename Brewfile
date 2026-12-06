@@ -32,3 +32,5 @@ cask "caffeine"
 cask "scroll-reverser"
 # 
 cask "telegram"
+# Yosei: your Mac on iPhone/iPad (cask PR Homebrew/homebrew-cask#308675 pending; bootstrap.sh installs the DMG until it merges)
+# cask "yosei"

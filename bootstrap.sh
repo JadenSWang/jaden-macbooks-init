@@ -53,6 +53,16 @@ fi
 echo "==> Running brew bundle install"
 brew bundle install --global
 
+# Yosei isn't in homebrew-cask yet (PR #308675). Install from the official DMG until it merges.
+if [[ ! -d /Applications/Yosei.app ]] && ! brew info --cask yosei >/dev/null 2>&1; then
+  echo "==> Installing Yosei from yosei.app"
+  TMP_DMG="$(mktemp -d)/Yosei.dmg"
+  curl -fsSL -o "$TMP_DMG" https://yosei.app/mac/Yosei.dmg
+  MNT="$(hdiutil attach -nobrowse -readonly "$TMP_DMG" | awk -F'\t' '/\/Volumes\//{print $NF}')"
+  cp -R "$MNT/Yosei.app" /Applications/
+  hdiutil detach "$MNT" -quiet
+fi
+
 ZSHRC="$HOME/.zshrc"
 SHELL_HELPERS="$REPO_DIR/shell/brew-helpers.sh"
 MARKER="# jaden-macbooks-init: shell helpers"
